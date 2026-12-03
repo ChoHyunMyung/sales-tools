@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f8fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><meta name="format-detection" content="telephone=no"><title>영업 8종 툴</title><style>:root{--navy:#003b54;--blue:#007bc0;--cyan:#00a8c7;--green:#8ac45a;--muted:#586f7d;--line:#dce8ed;--bg:#f3f8fb;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--navy);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #008fbb;outline-offset:4px}[hidden]{display:none!important}
+.shell{width:min(1480px,100%);height:100vh;height:100dvh;min-height:690px;padding:0 42px;display:grid;grid-template-rows:88px 110px minmax(0,1fr) 70px;margin:auto}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}.brand-group{display:flex;align-items:center;gap:19px}.brand-logo{width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply}.brand-caption{border-left:1px solid #cddde5;padding-left:21px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.01em}.header-actions{display:flex;align-items:center;gap:16px}.internal-tag{padding:7px 12px;background:#e3edf3;border-radius:7px;font-size:12px;font-weight:700;color:#55707e}
+.motion-button{min-height:42px;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #cddfe7;background:#fff;border-radius:10px;font-size:13px;color:#4f6978}.motion-button svg{width:15px;height:15px}.motion-button:hover{border-color:var(--blue)}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{margin:0 0 7px;color:#0078a1;font-size:12px;font-weight:800;letter-spacing:.13em}.intro h1{font-size:clamp(26px,2.5vw,37px);letter-spacing:-1.6px;line-height:1.25;margin:0;font-weight:800}.intro h1 span{color:var(--blue)}.intro-note{font-size:15px;line-height:1.7;color:var(--muted);margin:0;text-align:right}.intro-note strong{color:var(--navy);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:20px;padding:0 0 5px;min-height:0}
+.card{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:0;border:1px solid #dbe7ed;border-radius:19px;background:white;box-shadow:0 5px 18px #003b5405;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;animation:card-in .5s both;animation-delay:calc(var(--i)*45ms)}
+.card:hover{transform:translateY(-4px);border-color:#80c2df;box-shadow:0 12px 25px #003b5412}.card:active{transform:translateY(-1px) scale(.99)}.cover{position:relative;flex:1;min-height:0;overflow:hidden;background:white}.cover img{width:100%;height:100%;object-fit:contain;display:block;animation:art-float 7s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s);transform-origin:center}.card:hover .cover img{animation-play-state:paused}.meta{position:relative;padding:13px 17px 15px;border-top:1px solid #edf2f5;background:#fff;flex:0 0 auto}.card-title{font-size:clamp(16px,1.3vw,19px);font-weight:800;letter-spacing:-.65px;line-height:1.35;display:block}.card-description{display:block;font-size:12px;color:#637986;line-height:1.5;margin-top:5px;word-break:keep-all;padding-right:5px}.category{position:absolute;top:11px;left:11px;padding:5px 8px;border-radius:6px;background:#ffffffec;color:#48727e;font-size:11px;font-weight:700;border:1px solid #e2edf0;z-index:2;box-shadow:0 2px 5px #003b5405}.card.finance{border-color:#5fb9c2;box-shadow:0 0 0 1px #73c7ca24}.finance .meta{background:#f4fcfb}.finance .card-title{color:#00787b}.finance .category{background:#007c83;color:white;border-color:#007c83}.card.finance .cover img{object-fit:contain}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:11px;color:#6a7d89;line-height:1.6}.footer p{margin:0;max-width:900px}.footer .signature{white-space:nowrap;font-size:11px;color:#566f7c}
+.viewer{position:fixed;inset:0;z-index:1000;background:white;display:none;flex-direction:column;height:100vh;height:100dvh}.viewer.on{display:flex;animation:viewer-in .28s ease}.viewer-bar{flex:0 0 auto;display:flex;align-items:center;gap:18px;min-height:72px;padding:calc(6px + var(--sat)) 24px 6px;background:#fff;border-bottom:1px solid #dce8ed}.back{min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 13px;background:#edf5f8;border:1px solid #dce8ed;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap}.back svg{width:17px;height:17px}.viewer-title{font-size:19px;letter-spacing:-.5px;flex:1;font-weight:800;min-width:0}.tool-jump-label{font-size:12px;color:#5e7784;display:flex;align-items:center;gap:9px}.tool-jump{height:40px;max-width:236px;border:1px solid #d6e5ed;border-radius:9px;padding:0 30px 0 11px;background:#f8fbfc;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%234b6b7a' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;font-size:13px}.viewer-logo{width:55px;height:55px;object-fit:contain}.framebox{flex:1;min-height:0;position:relative;overflow:hidden}.module-frame{display:block;width:100%;height:100%;border:0;background:#fff}.loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:#f7fbfd;z-index:3;color:#527481;font-size:15px}.loading.on{display:flex}.loading-spinner{width:38px;height:38px;border:3px solid #d9ebf2;border-top-color:var(--blue);border-right-color:#79c6a0;border-radius:50%;animation:spin .8s linear infinite}.loading button{padding:10px 20px;border:1px solid #b7d4e0;border-radius:10px;background:white}
+.motion-off *, .page-hidden .cover img{animation-play-state:paused!important}.motion-off .card,.motion-off .viewer{animation:none;transition:none}.motion-off .cover img{transform:none}.motion-off .loading-spinner{animation:spin .8s linear infinite!important;animation-play-state:running!important}
+@keyframes art-float{0%,100%{transform:translateY(1px) scale(1)}50%{transform:translateY(-3px) scale(1.014)}}@keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes viewer-in{from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:1700px){.shell{min-height:750px}.cards{gap:24px}.card-description{font-size:14px}.meta{padding:17px 20px}.card-title{font-size:22px}}
+@media(max-width:1050px){.shell{padding:0 24px;grid-template-rows:80px 105px minmax(0,1fr) 75px}.cards{gap:13px}.meta{padding:11px 12px}.card-description{font-size:11px}.card-title{font-size:16px}.intro-note{font-size:13px}.footer .signature{display:none}.brand-caption{font-size:13px}.tool-jump-label>span{display:none}}
+@media(max-width:760px){.shell{height:100dvh;min-height:740px;padding:0 14px;grid-template-rows:64px 87px minmax(0,1fr) 62px}.header{gap:10px}.brand-logo{width:57px;height:57px}.brand-group{gap:10px}.brand-caption{padding-left:11px;font-size:12px}.internal-tag{display:none}.header-actions{gap:0}.motion-button{min-height:36px;padding:8px 9px;font-size:11px;gap:5px}.motion-button svg{width:12px}.intro{gap:8px}.eyebrow{font-size:10px;margin-bottom:6px;letter-spacing:.09em}.intro h1{font-size:25px;letter-spacing:-1.1px}.intro-note{font-size:11px;max-width:82px;line-height:1.6}.intro-note strong{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:9px;padding:0}.card{border-radius:13px}.category{top:6px;left:6px;font-size:9px;padding:3px 6px}.meta{padding:8px 10px;min-height:37px;border-top-color:#eaf1f5}.card-title{font-size:14px;letter-spacing:-.7px;line-height:1.25}.card-description{display:none}.footer{font-size:9px;line-height:1.6;gap:5px;padding-top:5px}.viewer-bar{min-height:60px;padding:5px 10px;gap:9px;flex-wrap:wrap}.back{font-size:12px;gap:5px;padding:8px;min-height:38px}.back svg{width:15px}.viewer-title{font-size:15px;line-height:1.2}.viewer-logo{width:44px;height:44px}.tool-jump-label{order:4;width:100%;padding:0 0 5px}.tool-jump-label>span{display:inline;font-size:11px}.tool-jump{max-width:none;flex:1;min-width:0;height:34px;font-size:12px}.loading{font-size:13px}}
+@media(max-width:760px){.intro{display:block;padding-top:15px}.intro-note{display:none}}
+@media(max-width:360px){.shell{padding:0 10px}.intro h1{font-size:22px}.brand-caption{font-size:10px}.card-title{font-size:12.8px}}
+@media(max-height:600px) and (min-width:761px){.shell{min-height:600px;grid-template-rows:65px 80px minmax(0,1fr) 52px}.brand-logo{height:58px;width:58px}.card-description{display:none}.meta{padding:9px 12px}.intro h1{font-size:28px}.cards{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.fm-save[hidden],.fm-save [hidden]{display:none!important}
+.fm-save{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;padding: max(16px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(0,32,50,.56);overflow:auto;overscroll-behavior:contain}
+.fm-save-panel{background:#fff;border-radius:20px;width:100%;max-width:560px;max-height:100%;overflow:auto;padding:20px;box-shadow:0 18px 60px #00283a40;-webkit-overflow-scrolling:touch;color:#003652}
+.fm-save-head{display:flex;gap:12px;align-items:center;justify-content:space-between}.fm-save-head h2{margin:0;font-size:21px}.fm-save-head button{padding:10px 14px;border:1px solid #d8e5eb;border-radius:10px;background:#f3f8fa;font-size:14px;cursor:pointer;min-height:44px}
+.fm-save-name{font-size:15px;line-height:1.5;font-weight:750;overflow-wrap:anywhere;margin:16px 0 4px}.fm-save-size{font-size:13px;color:#607782;margin:0 0 16px}
+.fm-save-actions{display:grid;gap:9px}.fm-save-actions a,.fm-save-actions button{display:block;min-height:48px;border:1px solid #c8dbe4;border-radius:12px;padding:12px 14px;font:700 15px/1.5 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#f1f7fa;color:#003652}.fm-save-actions #fmSaveDownload{background:#00587d;border-color:#00587d;color:white}
+.fm-save-status{background:#f0f6f9;padding:13px;border-radius:10px;font-size:14px;line-height:1.7;margin:15px 0 10px}.fm-save-help{font-size:13px;line-height:1.7;color:#556f7c;word-break:keep-all}.fm-save img{width:100%;height:auto;display:block;border:1px solid #e0e9ee;border-radius:8px}.fm-save :focus-visible{outline:3px solid #00a7c4;outline-offset:3px}
+@media(max-width:380px){.fm-save-panel{padding:16px}}
+
+</style><style id="nine-tool-layout">/* Nine tools stay visible together on the home screen. */
+.shell{max-width:1270px;grid-template-rows:76px 96px minmax(0,1fr) 58px;min-height:700px;padding:0 30px}
+.brand-logo{height:65px;width:65px}.intro h1{font-size:33px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}.meta{padding:10px 15px 12px}.card-title{font-size:17px;line-height:1.35}.card-description{font-size:12px;margin-top:3px}.category{top:8px;left:8px;font-size:10px;padding:4px 7px}.cover img{object-fit:contain}.card{border-radius:16px}.footer{font-size:10px}.internal-tag{font-size:12px}.viewer-title{font-size:18px}.card[data-key="rich"] .card-title{color:#006c9a}
+@media(min-width:1700px){.shell{max-width:1420px;grid-template-rows:84px 108px minmax(0,1fr) 65px;min-height:780px}.cards{gap:20px}.card-title{font-size:21px}.card-description{font-size:14px}.meta{padding:12px 20px 14px}}
+@media(max-width:1050px){.shell{padding:0 22px}.cards{gap:12px}.intro h1{font-size:30px}.card-description{font-size:11px}.meta{padding:10px 12px}.card-title{font-size:16px}}
+@media(max-width:760px){.shell{height:100dvh;min-height:680px;padding:0 12px;grid-template-rows:62px 82px minmax(0,1fr) 62px}.brand-logo{height:55px;width:55px}.brand-caption{font-size:11px;padding-left:10px}.header-actions .internal-tag{display:none}.intro{padding-top:14px}.eyebrow{font-size:10px}.intro h1{font-size:25px;letter-spacing:-1px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}.card{border-radius:12px}.meta{padding:8px 6px;min-height:51px;display:flex;align-items:center;justify-content:center;text-align:center}.card-title{font-size:13px;line-height:1.4;letter-spacing:-.55px;word-break:keep-all;overflow-wrap:anywhere}.card-description{display:none}.category{top:5px;left:5px;font-size:8px;letter-spacing:-.2px;padding:3px 5px}.cover img{object-fit:contain}.footer{font-size:9px;line-height:1.6}.viewer-title{font-size:14px}.motion-button{font-size:10px;padding:7px 8px;min-height:34px}.brand-group{gap:8px}}
+@media(max-width:360px){.shell{padding:0 8px;min-height:630px;grid-template-rows:58px 76px minmax(0,1fr) 66px}.intro h1{font-size:23px}.cards{gap:6px}.card-title{font-size:11.5px;letter-spacing:-.5px}.meta{padding:7px 4px;min-height:47px}.brand-caption{font-size:10px;padding-left:7px}.category{font-size:7.5px;max-width:calc(100% - 8px);padding:3px 4px}}
+@media(max-height:650px) and (min-width:761px){.shell{min-height:610px;grid-template-rows:60px 75px minmax(0,1fr) 50px}.cards{gap:10px}.card-description{display:none}.meta{padding:9px 12px}.card-title{font-size:15px}.intro h1{font-size:28px}.brand-logo{height:54px;width:54px}}
+</style><style id="ten-tool-layout">.shell{max-width:1500px;grid-template-rows:76px 96px minmax(0,1fr) 58px;min-height:720px}.cards{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:15px}.card-title{font-size:17px;line-height:1.4;word-break:keep-all}.card-description{font-size:12px}.meta{padding:13px 14px;min-height:94px}.card.diagnosis{border-color:#0c9bb9;box-shadow:0 0 0 1px #58b4c52e}.diagnosis .meta{background:#f0fbff}.diagnosis .card-title{color:#006e95}.diagnosis .category{background:#00799c;color:#fff;border-color:#00799c}.card.finance .category{background:#e5f5f3;color:#00767a;border-color:#cce9e5}
+@media(min-width:1700px){.shell{max-width:1700px;min-height:790px}.card-title{font-size:21px}.meta{min-height:105px}.card-description{font-size:14px}}
+@media(max-width:1050px) and (min-width:761px){.shell{padding:0 18px}.cards{gap:10px}.card-title{font-size:15px}.card-description{display:none}.meta{padding:10px;min-height:65px}}
+@media(max-width:760px){.shell{height:100dvh;min-height:760px;padding:0 12px;grid-template-rows:58px 77px minmax(0,1fr) 58px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:7px}.card{border-radius:12px}.meta{min-height:35px;padding:5px 6px}.card-title{font-size:13.5px;line-height:1.25;letter-spacing:-.6px}.intro h1{font-size:25px}.intro{padding-top:12px}.brand-logo{height:51px;width:51px}.card-description{display:none}.cover img{object-fit:contain}.category{font-size:8px;padding:2px 5px;top:4px;left:4px}.footer{font-size:9px}.card.diagnosis .card-title{font-size:13.5px}}
+@media(max-width:360px){.shell{padding:0 8px;min-height:720px;grid-template-rows:54px 72px minmax(0,1fr) 60px}.intro h1{font-size:23px}.card-title,.card.diagnosis .card-title{font-size:12.5px}.cards{gap:6px}.meta{min-height:33px}}
+</style><style id="nine-clean-layout">
+.shell{max-width:1280px;min-height:720px;grid-template-rows:52px 78px minmax(0,1fr) 50px;padding:0 28px}
+.brand-caption{border-left:0;padding-left:0}.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
+.intro h1{font-size:36px}.meta{padding:8px 12px;min-height:58px}.card-title,.card.diagnosis .card-title{font-size:17px}.card-description{font-size:12px}.footer{justify-content:flex-start}
+.viewer-bar{gap:12px}.tool-jump-label{margin-left:auto}
+@media(min-width:1700px){.shell{max-width:1440px;min-height:790px}.card-title,.card.diagnosis .card-title{font-size:19px}.meta{min-height:65px}}
+@media(max-width:760px){.shell{height:100dvh;min-height:740px;padding:0 12px;grid-template-rows:44px 65px minmax(0,1fr) 52px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:7px}.meta{min-height:34px;padding:5px 6px}.card-title,.card.diagnosis .card-title{font-size:13.5px;line-height:1.25}.intro h1{font-size:27px}.card-description{display:none}.card:last-child{grid-column:1/-1;flex-direction:row}.card:last-child .cover{flex:0 0 47%;height:100%}.card:last-child .meta{flex:1;display:flex;flex-direction:column;justify-content:center}.card:last-child .card-description{display:block;font-size:11px;margin-top:5px}.tool-jump-label{margin-left:0}}
+@media(max-width:360px){.shell{padding:0 8px;min-height:720px}.card-title,.card.diagnosis .card-title{font-size:12.5px}.intro h1{font-size:24px}}
+</style><style id="eight-layout">
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.shell{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));padding-top:var(--sat);padding-bottom:var(--sab)}
+.viewer-bar{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.module-frame{-webkit-overflow-scrolling:touch}
+.tool-jump{font-size:16px}
+@media(min-width:761px) and (orientation:portrait){.shell{min-height:900px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:14px}.card-description{display:block}}
+@media(max-width:760px){.shell{min-height:620px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.card:last-child{grid-column:auto;flex-direction:column}.card:last-child .cover{flex:1;height:auto}.card:last-child .meta{flex:0 0 auto;display:block}.card:last-child .card-description{display:none}.viewer-bar{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));padding-top:calc(5px + var(--sat))}}
+@media(max-width:360px){.shell{min-height:600px}}
+@media(max-height:500px) and (orientation:landscape){.shell{height:auto;min-height:0;grid-template-rows:44px 60px auto 44px}.cards{grid-template-rows:repeat(2,190px)}}
+</style></head><body>
+<main class="shell" id="home"><header class="header"><div class="brand-group"><span class="brand-caption">FM 영업지원</span></div><div class="header-actions"><span class="internal-tag">내부 교육용 · 비배포</span><button class="motion-button" id="coverMotion" type="button" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg><span id="motionLabel">애니메이션 끄기</span></button></div></header>
+<section class="intro"><div><p class="eyebrow">YOUR DAILY SALES TOOLKIT</p><h1>영업 <span>8종 툴</span></h1></div><p class="intro-note"><strong>필요한 도구를 선택하세요.</strong>카드를 누르면 바로 시작합니다.</p></section>
+<section class="cards" aria-label="영업 도구 8개"><button class="card open-module " type="button" style="--i:0" data-key="glossary" data-title="보험·금융 용어집" aria-label="보험·금융 용어집 열기"><div class="cover"><span class="category">용어 검색</span><img src="img/glossary.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">보험·금융 용어집</span><span class="card-description">보험·금융 실무 용어 검색</span></div></button><button class="card open-module " type="button" style="--i:1" data-key="surgery" data-title="수술특약 메디컬가이드" aria-label="수술특약 메디컬가이드 열기"><div class="cover"><span class="category">보장 안내</span><img src="img/surgery.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">수술특약 메디컬가이드</span><span class="card-description">수술명·질병명과 계약일별 분류 확인</span></div></button><button class="card open-module " type="button" style="--i:2" data-key="qr" data-title="QR Maker" aria-label="QR Maker 열기"><div class="cover"><span class="category">QR 만들기</span><img src="img/qr.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">QR Maker</span><span class="card-description">이벤트 QR 카드·안내 메시지 생성</span></div></button><button class="card open-module " type="button" style="--i:3" data-key="upgrade" data-title="종신보험 달러 업그레이드" aria-label="종신보험 달러 업그레이드 열기"><div class="cover"><span class="category">상담 설계</span><img src="img/upgrade.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">종신보험 달러 업그레이드</span><span class="card-description">기존 보장·납입 재원 비교 및 자료 저장</span></div></button><button class="card open-module " type="button" style="--i:4" data-key="coupon" data-title="오늘의 달러연금 쿠폰형" aria-label="오늘의 달러연금 쿠폰형 열기"><div class="cover"><span class="category">연금 상담</span><img src="img/coupon.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">오늘의 달러연금 쿠폰형</span><span class="card-description">7년·10년 쿠폰 활용과 자료 저장</span></div></button><button class="card open-module " type="button" style="--i:5" data-key="rich" data-title="변액리치 상품컨셉 · 연환산 계산기" aria-label="변액리치 상품컨셉 · 연환산 계산기 열기"><div class="cover"><span class="category">컨셉·계산</span><img src="img/rich.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">변액리치 · 연환산 계산기</span><span class="card-description">상품 핵심·완전판매 답변·수익률 계산</span></div></button><button class="card open-module finance" type="button" style="--i:6" data-key="finance" data-title="재정심사 계산기" aria-label="재정심사 계산기 열기"><div class="cover"> <span class="category">재정 심사</span><img src="img/finance.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">재정심사 계산기</span><span class="card-description">가입한도·필요소득·제출서류 확인</span></div></button><button class="card open-module diagnosis" type="button" style="--i:7" data-key="diagnosis" data-title="회사 기준 표준·심화진단 계산기" aria-label="회사 기준 표준·심화진단 계산기 열기"><div class="cover"><span class="category">새로 추가</span><img src="img/diagnosis.jpg" alt="" decoding="async"></div><div class="meta"><span class="card-title">표준·심화진단 계산기</span><span class="card-description">상품별 배수·기계약 합산·연령별 진단</span></div></button></section><footer class="footer"><p>⚠️ 본 안내는 AI 참고 자료이며 회사 공식 입장이 아닙니다. 정확한 확인은 해당 부서를 통해 진행하시기 바랍니다.</p></footer></main>
+<section class="viewer" id="viewer" aria-hidden="true" aria-label="선택한 영업 도구"><header class="viewer-bar"><button class="back" id="backBtn" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="12" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="12" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>전체 도구</span></button><div class="viewer-title" id="viewerTitle"></div><label class="tool-jump-label"><span>도구 바로가기</span><select class="tool-jump" id="toolJump" aria-label="도구 바로가기"><option value="glossary">보험·금융 용어집</option><option value="surgery">수술특약 메디컬가이드</option><option value="qr">QR Maker</option><option value="upgrade">종신보험 달러 업그레이드</option><option value="coupon">오늘의 달러연금 쿠폰형</option><option value="rich">변액리치 상품컨셉 · 연환산 계산기</option><option value="finance">재정심사 계산기</option><option value="diagnosis">표준·심화진단 계산기</option></select></label></header><div class="framebox" id="framebox"><div class="loading" id="loading" role="status"><span class="loading-spinner" aria-hidden="true"></span><span id="loadingText">도구를 준비하고 있습니다.</span><button id="retryBtn" type="button" hidden>다시 열기</button></div></div></section>
+<section id="fmSaveDialog" class="fm-save" role="dialog" aria-modal="true" aria-labelledby="fmSaveTitle" hidden>
+  <div class="fm-save-panel">
+    <div class="fm-save-head"><h2 id="fmSaveTitle">파일 저장</h2><button id="fmSaveClose" type="button" aria-label="파일 저장 닫기">닫기</button></div>
+    <p id="fmSaveName" class="fm-save-name"></p><p id="fmSaveSize" class="fm-save-size"></p>
+    <div class="fm-save-actions"><a id="fmSaveDownload" download>파일 다운로드</a><button id="fmSaveShare" type="button" hidden>공유 · 파일에 저장</button><a id="fmSaveOpen" target="_blank" rel="noopener">새 창 열기</a></div>
+    <p id="fmSaveStatus" class="fm-save-status" role="status" aria-live="polite"></p>
+    <p class="fm-save-help">아이폰은 공유 메뉴에서 ‘파일에 저장’을 선택할 수 있습니다. 카카오톡 안에서 저장되지 않으면 Safari 또는 Chrome에서 HTML 파일을 다시 열어 주세요.</p>
+    <div id="fmSaveImageWrap" hidden><p class="fm-save-help">사진으로 저장하려면 아래 이미지를 길게 눌러 저장 메뉴를 확인하세요.</p><img id="fmSaveImage" alt="저장할 이미지 미리보기"></div>
+  </div>
+</section>
+<script>/* Shared top-level file handling. No network request is made for exports. */
+(() => {
+  const el = id => document.getElementById(id);
+  const modal = el('fmSaveDialog');
+  let current = null, returnFocus = null, sharing = false;
+  const laterRevoke = url => setTimeout(() => URL.revokeObjectURL(url), 300000);
+  function status(message) { el('fmSaveStatus').textContent = message; }
+  function close() {
+    if (sharing) return;
+    modal.hidden = true;
+    el('home').inert = el('viewer').classList.contains('on');
+    el('viewer').inert = false;
+    el('fmSaveImage').removeAttribute('src');
+    if (current) laterRevoke(current.url);
+    current = null;
+    if (returnFocus && returnFocus.isConnected) returnFocus.focus();
+  }
+  function open(blob, filename) {
+    if (!blob || !blob.size) throw new Error('저장할 파일이 비어 있습니다. 다시 생성해 주세요.');
+    if (current) laterRevoke(current.url);
+    const safeName = String(filename || 'FSR상담자료').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_');
+    const localBlob = new Blob([blob], {type: blob.type || 'application/octet-stream'});
+    const url = URL.createObjectURL(localBlob);
+    let file = null, canShare = false;
+    try {
+      file = new File([localBlob], safeName, {type: localBlob.type});
+      canShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({files: [file]});
+    } catch (_) {}
+    current = {blob: localBlob, file, filename: safeName, url};
+    returnFocus = document.activeElement;
+    el('fmSaveName').textContent = safeName;
+    el('fmSaveSize').textContent = (localBlob.size / 1048576).toFixed(2) + ' MB';
+    el('fmSaveDownload').href = url;
+    el('fmSaveDownload').download = safeName;
+    el('fmSaveOpen').href = url;
+    el('fmSaveOpen').textContent = localBlob.type === 'application/pdf' ? 'PDF 새 창 열기' : '이미지 새 창 열기';
+    el('fmSaveShare').hidden = !canShare;
+    const isImage = localBlob.type.startsWith('image/');
+    el('fmSaveImageWrap').hidden = !isImage;
+    if (isImage) el('fmSaveImage').src = url;
+    else el('fmSaveImage').removeAttribute('src');
+    status('파일이 준비되었습니다. 저장 방법을 선택하세요.');
+    modal.hidden = false;
+    el('home').inert = true;
+    el('viewer').inert = true;
+    el('fmSaveDownload').focus();
+  }
+  el('fmSaveClose').addEventListener('click', close);
+  modal.addEventListener('click', event => { if (event.target === modal) close(); });
+  el('fmSaveDownload').addEventListener('click', event => {
+    if (!current) { event.preventDefault(); return; }
+    const item = current;
+    const frame = el('moduleFrame');
+    let bridge = window.AndroidBridge;
+    try { bridge = bridge || frame.contentWindow.AndroidBridge; } catch (_) {}
+    if (bridge && typeof bridge.saveFile === 'function') {
+      event.preventDefault();
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = String(reader.result);
+          bridge.saveFile(item.filename, item.blob.type, data.slice(data.indexOf(',') + 1));
+          status('앱에 저장을 요청했습니다. 다운로드 폴더에서 파일을 확인하세요.');
+        } catch (_) { status('앱에서 저장하지 못했습니다. 새 창 열기 또는 공유를 이용해 주세요.'); }
+      };
+      reader.onerror = () => status('파일을 읽지 못했습니다. 다시 생성해 주세요.');
+      reader.readAsDataURL(item.blob);
+    } else {
+      status('다운로드를 요청했습니다. 브라우저의 다운로드 목록에서 확인하세요. 저장되지 않으면 새 창 열기 또는 공유를 이용해 주세요.');
+    }
+  });
+  el('fmSaveOpen').addEventListener('click', () => status('새 창의 브라우저 메뉴에서 저장할 수 있습니다. 창이 열리지 않으면 파일 다운로드 또는 공유를 이용하세요.'));
+  el('fmSaveShare').addEventListener('click', async () => {
+    if (!current || !current.file || sharing) return;
+    sharing = true;
+    el('fmSaveShare').disabled = true;
+    el('fmSaveClose').disabled = true;
+    try {
+      // Called directly from this click, after file generation has finished.
+      await navigator.share({files: [current.file], title: current.filename});
+      status('공유 화면 처리가 종료되었습니다. 저장 여부는 선택한 앱에서 확인하세요.');
+    } catch (error) {
+      status(error.name === 'AbortError' ? '공유를 취소했습니다. 다른 저장 방법을 선택할 수 있습니다.' : '이 브라우저에서 파일을 공유하지 못했습니다. 파일 다운로드 또는 새 창 열기를 이용하세요.');
+    } finally {
+      sharing = false;
+      el('fmSaveShare').disabled = false;
+      el('fmSaveClose').disabled = false;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+    if (event.key === 'Tab') {
+      const focusable = [...modal.querySelectorAll('a[href],button')].filter(node => !node.hidden && !node.disabled);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  window.FMExport = {open, close};
+})();
+</script>
+<script>const MODULE_KEYS=["glossary","surgery","qr","upgrade","coupon","rich","finance","diagnosis"];
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const home = $('home'), viewer = $('viewer'), cards = [...document.querySelectorAll('.card')];
+  const framebox = $('framebox'), loading = $('loading'), title = $('viewerTitle'), jump = $('toolJump');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = null, requestId = 0, activeKey = null, paused = reduce.matches;
+  try { const saved=sessionStorage.getItem('sales-nine-clean-motion');if(saved)paused=saved==='paused'; } catch(_){}
+  function paintMotion(){
+    document.body.classList.toggle('motion-off',paused);
+    $('motionLabel').textContent=paused?'애니메이션 켜기':'애니메이션 끄기';
+    $('coverMotion').setAttribute('aria-pressed',String(!paused));
+    try {frame?.contentWindow.postMessage({type:'metlife-motion',paused},'*');}catch(_){}
+  }
+  $('coverMotion').addEventListener('click',()=>{paused=!paused;try{sessionStorage.setItem('sales-nine-clean-motion',paused?'paused':'running');}catch(_){}paintMotion();});
+  reduce.addEventListener?.('change',e=>{paused=e.matches;paintMotion();});
+  document.addEventListener('visibilitychange',()=>document.body.classList.toggle('page-hidden',document.hidden));
+  async function openModule(key,push=true){
+    const card=cards.find(x=>x.dataset.key===key);if(!card)return;
+    const token=++requestId;activeKey=key;
+    window.FMExport?.close(); viewer.inert=false;
+    title.textContent=card.dataset.title;jump.value=key;document.title=card.dataset.title+' | 영업 8종 툴';
+    home.inert=true;viewer.classList.add('on');viewer.setAttribute('aria-hidden','false');
+    $('loadingText').textContent='도구를 준비하고 있습니다.';$('retryBtn').hidden=true;loading.classList.add('on');
+    if(push)history.pushState({metlifeTool:key},'',location.href.split('#')[0]+'#'+key);
+    $('backBtn').focus({preventScroll:true});
+    await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+    try{
+      if(token!==requestId)return;
+      const next=document.createElement('iframe');next.id='moduleFrame';next.className='module-frame';
+      next.title=card.dataset.title;next.setAttribute('allow','web-share');
+      next.addEventListener('load',()=>{if(token!==requestId)return;loading.classList.remove('on');paintMotion();});
+      next.src='m/'+key+'.html';
+      frame?.remove();frame=next;framebox.append(next);
+    }catch(error){
+      if(token!==requestId)return;
+      $('loadingText').textContent='도구를 열지 못했습니다. 다시 열기를 눌러 주세요.';$('retryBtn').hidden=false;
+    }
+  }
+  window.FMNavigate = (key, _label, push = true) => openModule(key, push);
+  function showHome(){
+    const returnKey=activeKey;++requestId;window.FMExport?.close();
+    viewer.classList.remove('on');viewer.setAttribute('aria-hidden','true');viewer.inert=false;
+    frame?.remove();frame=null;loading.classList.remove('on');home.inert=false;activeKey=null;
+    document.title='영업 8종 툴';
+    cards.find(c=>c.dataset.key===returnKey)?.focus({preventScroll:true});
+  }
+  $('backBtn').addEventListener('click',()=>{showHome();history.replaceState(null,'',location.href.split('#')[0]);});
+  $('retryBtn').addEventListener('click',()=>openModule(activeKey,false));
+  cards.forEach(c=>c.addEventListener('click',()=>openModule(c.dataset.key)));
+  jump.addEventListener('change',()=>openModule(jump.value));
+  window.addEventListener('popstate',()=>{const k=location.hash.slice(1);if(MODULE_KEYS.includes(k))openModule(k,false);else showHome();});
+  paintMotion();
+  const initialKey=location.hash.slice(1);
+  if(MODULE_KEYS.includes(initialKey)){history.replaceState(null,'',location.href.split('#')[0]);openModule(initialKey);}
+})();
+</script>
+</body></html>
